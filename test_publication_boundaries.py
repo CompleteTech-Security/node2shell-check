@@ -42,9 +42,6 @@ class CsvPublicationTests(unittest.TestCase):
             def write(self,data):self.calls+=1;raise KeyboardInterrupt
         sink=Sink()
         with contextlib.redirect_stdout(sink),contextlib.redirect_stderr(io.StringIO()):
-            escaped=False
-            try:code=c.main(['--node-version','24.22.1','--format','json'])
-            except KeyboardInterrupt:escaped=True;code=130
-        self.assertFalse(escaped,'main must handle its publication interruption')
+            code = c.main(['--node-version', '24.22.1', '--format', 'json'])
         self.assertEqual(130,code);self.assertEqual(1,sink.calls)
 if __name__=='__main__':unittest.main()
