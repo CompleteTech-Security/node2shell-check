@@ -1,0 +1,18 @@
+{
+ "outputs": {
+  "card.svg": {
+   "bytes": 26586,
+   "fingerprint": "fa86c9b32d458d3414dace304f151e4ab61fca0af503c8ae3bda35910e7c6163",
+   "repository_id": 1431446570,
+   "sha256": "41adf61fdfdbd7d36341fdd083ba0db0c1f685fbce2c17aa8ee5aff4544e3396",
+   "staged_description": {
+    "live_description_sha256": "64b288ac70559f77bae3aa5f6738a46b4a8223683fbbcc93b9866f11f8559070",
+    "sha256": "4ba81a569acee736b903d595924cea5248ac5a4e00e0b13dbd88aca92b13eb9c",
+    "text": "Check reported Node.js runtime evidence for CVE-2026-111497 with the CompleteTech LLC checker."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
