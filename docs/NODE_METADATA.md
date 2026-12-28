@@ -84,7 +84,7 @@ Primary format sources:
 
 ## Container and advisory integration
 
-The optional [OCI inventory](https://github.com/CompleTetech-Security/oci-runtime-inventory)
+The optional [OCI inventory](https://github.com/CompleteTech-Security/container-package-inventory)
 reads existing image archives/SBOMs separately; it does not execute or pull images.
 Node package observations and unverified provenance can be exported to the existing
 Node2Shell inventory contract. A tag, manifest declaration or filesystem binary
