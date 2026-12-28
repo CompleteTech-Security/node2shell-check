@@ -58,7 +58,7 @@ in [PR #22](https://github.com/CompleTetech-Security/node2shell-check/pull/22).
 Collector output avoids app imports,
 environment variables, hostnames, arguments, credentials and application data.
 No matching source or inventory record can prove absence. Container metadata
-support is delivered by optional [OCI PR #1](https://github.com/CompleTetech-Security/oci-runtime-inventory/pull/1).
+support is delivered by optional [OCI PR #1](https://github.com/CompleteTech-Security/container-package-inventory/pull/1).
 Neither support tool is a mandatory runtime dependency of these standalone tools.
 
 The embedded snapshots preserve important exclusions: not every listed CVE
