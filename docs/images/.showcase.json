@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Check Node.js versions and websites for Node2Shell (CVE-2026-111497), with CompleteTech LLC reports.",
+   "icon_sha256": "bae6c6ffd662e02e51e56c905f8ec6f6301ebe6389c27dffe5ede7652a7a6a39",
+   "language": "Python",
+   "license": "AGPL-3.0",
+   "override_sha256": "91397f068a9996a70a5902b9891d9e633b66a15c7718a789f41ea5545816fb67",
+   "owner": "CompleteTech-Security",
+   "repo": "node2shell-check",
+   "topics": [
+    "brotli",
+    "completetech",
+    "cve-2026-111497",
+    "html-report",
+    "node2shell",
+    "nodejs",
+    "passive-detection",
+    "python",
+    "security",
+    "security-tools"
+   ],
+   "type": "security-check",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "ce31f02b67b99b832f2a5b2435ac93655885f47d06c2104854c67bdcadbd4ca3"
+   },
+   "docs/images/banner.png": {
+    "sha256": "c32f5a54afcbf581b38f8042317aa5ee211a2deb8f693f8f8a69dd5461e3be12"
+   },
+   "docs/images/card.svg": {
+    "sha256": "7dae37d21b1f18de10331ebb4ec25cf25b95af73603cf45ff04968e73125a493"
+   },
+   "docs/images/report-light.png": {
+    "sha256": "e0fb9fec568848bf83255fc3e30105e126bc739912f6963ee36b3d1eb4cac8ca"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "1e3f3809b4c2113eeab7e47d67933a51663cb94e4fc3e57423cc15bbd199f5ac",
+ "inputs": {
+  "description": "Check Node.js versions and websites for Node2Shell (CVE-2026-111497), with CompleteTech LLC reports.",
+  "icon_sha256": "bae6c6ffd662e02e51e56c905f8ec6f6301ebe6389c27dffe5ede7652a7a6a39",
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "override_sha256": "91397f068a9996a70a5902b9891d9e633b66a15c7718a789f41ea5545816fb67",
+  "owner": "CompleteTech-Security",
+  "repo": "node2shell-check",
+  "topics": [
+   "brotli",
+   "completetech",
+   "cve-2026-111497",
+   "html-report",
+   "node2shell",
+   "nodejs",
+   "passive-detection",
+   "python",
+   "security",
+   "security-tools"
+  ],
+  "type": "security-check",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 142718,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      222.3,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Node.js 22, 24 and 26"
+    },
+    {
+     "box": [
+      754.3,
+      243.0,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      862.4,
+      243.0,
+      254.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "AGPL-3.0 or commercial"
+    }
+   ],
+   "fingerprint": "1e3f3809b4c2113eeab7e47d67933a51663cb94e4fc3e57423cc15bbd199f5ac",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1431446570,
+   "scale": 2,
+   "sha256": "c32f5a54afcbf581b38f8042317aa5ee211a2deb8f693f8f8a69dd5461e3be12"
+  },
+  "card.svg": {
+   "bytes": 24127,
+   "fingerprint": "1e3f3809b4c2113eeab7e47d67933a51663cb94e4fc3e57423cc15bbd199f5ac",
+   "repository_id": 1431446570,
+   "sha256": "7dae37d21b1f18de10331ebb4ec25cf25b95af73603cf45ff04968e73125a493"
+  }
+ },
+ "provenance": {
+  "fingerprint": "1e3f3809b4c2113eeab7e47d67933a51663cb94e4fc3e57423cc15bbd199f5ac",
+  "first_run_at": "2026-12-28T23:05:25Z",
+  "last_changed_at": "2026-12-28T23:05:25Z",
+  "last_run_at": "2026-12-28T23:05:25Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg",
+   "docs/images/report-light.png"
+  ],
+  "target": {
+   "id": "CompleteTech-Security/node2shell-check",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}

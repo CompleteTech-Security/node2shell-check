@@ -1,13 +1,28 @@
+<!-- showcase:banner:start -->
 <p align="center">
   <img src="docs/images/banner.png" alt="node2shell-check by CompleteTech LLC" width="100%">
 </p>
+<!-- showcase:banner:end -->
 
+<!-- showcase:nav:start -->
+**CompleteTech Security** · [All checkers](https://github.com/CompleteTech-Security) · [Reference](docs/REFERENCE.md) · [Licensing](LICENSING.md) · [Security](SECURITY.md)
+<!-- showcase:nav:end -->
+
+<!-- showcase:badges:start -->
 <p align="center">
-  <a href="https://github.com/completetech-security/node2shell-check/actions/workflows/tests.yml"><img src="https://github.com/completetech-security/node2shell-check/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <img src="https://img.shields.io/badge/python-3.10%2B-1E3A8A" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/dependencies-none-067647" alt="No dependencies">
+  <img src="https://img.shields.io/badge/language-Python-1E3A8A" alt="Language Python">
+  <img src="https://img.shields.io/badge/type-CVE%20checker-005ADD" alt="Type CVE checker">
   <a href="LICENSING.md"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%7C%20commercial-64748B" alt="AGPL-3.0 or commercial license"></a>
+  <a href="https://github.com/CompleteTech-Security/node2shell-check/actions/workflows/tests.yml"><img src="https://github.com/CompleteTech-Security/node2shell-check/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 </p>
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=788047da217e0cd3797503c55a5e9d02a6e654d1573d84d7690d60ce1f88a0fa -->
+<p align="center"><b>Check Node.js versions and websites for Node2Shell (CVE-2026-111497), with CompleteTech LLC reports.</b></p>
+<!-- showcase:tagline:end -->
+
+---
 
 <h1 align="center">node2shell-check</h1>
 
@@ -16,7 +31,6 @@
   Offline runtime assessment · passive website metadata · single-file, dependency-free Python
 </p>
 
----
 
 `node2shell-check` compares the Node.js version a runtime or website reports with the official upstream fix for each supported branch. You can assess a version you already know, collect metadata inside a deployed service, or inspect a website's ordinary public response.
 
@@ -27,26 +41,7 @@ It sends **no exploit payloads**, never decodes Brotli, and reports uncertainty 
 
 Check only targets you are authorized to assess, and keep real target lists, inventories, and reports out of version control.
 
-## Contents
-
-- [Requirements](#requirements)
-- [Quick start](#quick-start)
-- [Input modes](#input-modes)
-- [Understanding results](#understanding-results)
-- [Reports and output](#reports-and-output)
-- [Exit codes](#exit-codes)
-- [Scope and limitations](#scope-and-limitations)
-- [Optional tooling](#optional-tooling)
-- [Documentation](#documentation)
-- [Development and contributing](#development-and-contributing)
-- [License](#license)
-
-## Requirements
-
-- Python 3.10 or later on Windows, macOS, or Linux. There is nothing to install; use `python3` where `python` is not Python 3.
-- Node.js only if you run the optional collector, `collect-runtime.cjs`.
-
-## Quick start
+## Quick Start
 
 ```sh
 git clone https://github.com/completetech-security/node2shell-check.git
@@ -66,7 +61,28 @@ python node2shell_check.py --input websites.txt --format html --output websites-
 
 With no `--format`, results are written as CSV to stdout. Run `python node2shell_check.py --help` for the complete option list, or see the [full reference](docs/REFERENCE.md).
 
-## Input modes
+## Notes
+
+### Contents
+
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [Input modes](#input-modes)
+- [Understanding results](#understanding-results)
+- [Reports and output](#reports-and-output)
+- [Exit codes](#exit-codes)
+- [Scope and limitations](#scope-and-limitations)
+- [Optional tooling](#optional-tooling)
+- [Documentation](#documentation)
+- [Development and contributing](#development-and-contributing)
+- [License](#license)
+
+### Requirements
+
+- Python 3.10 or later on Windows, macOS, or Linux. There is nothing to install; use `python3` where `python` is not Python 3.
+- Node.js only if you run the optional collector, `collect-runtime.cjs`.
+
+### Input modes
 
 All three modes can be combined in one run. Each input becomes its own observation with its own evidence; a supplied runtime version is never assumed to belong to a supplied URL.
 
@@ -80,7 +96,7 @@ All three modes can be combined in one run. Each input becomes its own observati
 
 **Website metadata.** For each target the checker reads `robots.txt` and, if policy allows, makes an ordinary `GET` request to the supplied page. It uses verified TLS, an honest User-Agent, bounded responses, and request pacing. Redirects stay on the same host or its `www` counterpart, and HTTPS downgrades stop. It fetches nothing else and sends no compressed bodies, credentials, or crafted requests. Express or Next.js hints never become Node.js version evidence, and Brotli response compression does not prove that an application decodes request bodies. See [Requests made in website mode](docs/REFERENCE.md#requests-made-in-website-mode) for the full rules.
 
-## Understanding results
+### Understanding results
 
 Each observation receives one of four assessment statuses.
 
@@ -107,7 +123,7 @@ Keep these distinctions in mind when reading a report:
 
 The [assessment methodology](docs/NODE2SHELL.md) documents each classification rule and the checks an administrator should perform. Result and evidence fields are listed in the [reference](docs/REFERENCE.md#result-fields).
 
-## Reports and output
+### Reports and output
 
 ### HTML report
 
@@ -138,7 +154,7 @@ Report schema `1.1` records the checker's executable SHA-256 (`tool_sha256`, not
 - CSV neutralizes spreadsheet formulas with a leading apostrophe and rejects NUL characters; a rejected write is an output error (exit 2).
 - Reports can contain target URLs, response metadata, and operator-supplied inventory. Handle them as assessment records. There is no telemetry or automatic upload.
 
-## Exit codes
+### Exit codes
 
 | Code | Meaning |
 | --- | --- |
@@ -149,7 +165,7 @@ Report schema `1.1` records the checker's executable SHA-256 (`tool_sha256`, not
 
 Operational outcomes (for example timeouts or blocked requests) are separate from assessment results. Review both.
 
-## Scope and limitations
+### Scope and limitations
 
 - **Version triage only.** The checker never triggers the Brotli decoder, sends compressed request bodies, tests a crash, or attempts code execution. It does not review whether an application decompresses untrusted Brotli input through `node:zlib`.
 - **Node.js only.** Thresholds are not applied to Bun, browser runtimes, standalone Brotli libraries, or other packages with similar version numbers. It is not a general vulnerability scanner.
@@ -158,7 +174,7 @@ Operational outcomes (for example timeouts or blocked requests) are separate fro
 - **Local CLI, not a service.** Private and loopback addresses are supported for authorized internal assessment. The program is not designed to accept untrusted URLs from the internet.
 - **Website checks stay narrow.** There is no crawling or endpoint enumeration, no automatic retries or access-control bypasses, no HTTP fallback after a TLS error, and no option to disable TLS verification or skip robots policy. A permissive `robots.txt` does not by itself grant permission to assess a website.
 
-## Optional tooling
+### Optional tooling
 
 None of these changes the standalone checker, its embedded offline rule snapshot, or the Node2Shell inventory schema.
 
@@ -166,7 +182,7 @@ None of these changes the standalone checker, its embedded offline rule snapshot
 - **Authenticated rule publication:** the [keyless publication channel](docs/KEYLESS_RULES.md) uses pinned GitHub/Sigstore publisher identity, expiring artifacts, and durable rollback checks. Updates produce a separate review artifact.
 - **Family metadata tools:** [Node capability and build-context collection](docs/NODE_METADATA.md) produces separate formats that do not infer application exposure from available APIs, lockfile declarations, or image tags.
 
-## Documentation
+### Documentation
 
 - [Full reference](docs/REFERENCE.md): every CLI option, inventory field, output field, and request rule
 - [Assessment methodology](docs/NODE2SHELL.md): how each version is classified, with sources
@@ -175,7 +191,7 @@ None of these changes the standalone checker, its embedded offline rule snapshot
 - [Checker delivery status](docs/CHECKER_STATUS.md): dated merge and CI receipts and remaining roadmap scope
 - [Changelog](CHANGELOG.md)
 
-## Development and contributing
+### Development and contributing
 
 Issues and pull requests are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md). Report a security flaw in this checker as described in [SECURITY.md](SECURITY.md).
 
@@ -190,7 +206,20 @@ Hosted CI runs the suite on Linux, Windows, and macOS with Python 3.10 and 3.14.
 
 Dual licensed: [AGPL-3.0](LICENSE), including commercial use that meets its terms, or a [commercial license](LICENSING.md#commercial-license) from CompleteTech LLC for closed-source products and services that don't fit the AGPL model. See [LICENSING.md](LICENSING.md) for details. The CompleteTech LLC name and logo are covered by neither license; see [BRAND_ASSETS.md](BRAND_ASSETS.md).
 
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
 <p align="center">
-  <a href="https://complete.tech"><img src="assets/logo.png" alt="CompleteTech LLC" width="160"></a><br>
-  <sub>Built by <a href="https://complete.tech">CompleteTech LLC</a> · Innovation at Every Integration</sub>
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
 </p>
+<!-- showcase:footer:end -->
