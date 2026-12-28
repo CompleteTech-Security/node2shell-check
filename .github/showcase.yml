@@ -1,0 +1,5 @@
+for: CompleteTech-Security/node2shell-check
+subtitle: Version triage for the Brotli decoder flaw
+chips:
+  key:
+  - Node.js 22, 24 and 26
